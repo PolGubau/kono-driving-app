@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ===========================================================
+   Kono — Local fonts
+   =========================================================== */
+@font-face {
+	font-family: "Plus Jakarta Sans";
+	src: url("./assets/fonts/PlusJakartaSans.ttf") format("truetype-variations"),
+		url("./assets/fonts/PlusJakartaSans.ttf") format("truetype");
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ===========================================================
+   Kono — Design tokens (Tailwind v4 @theme)
+   =========================================================== */
+@theme {
+	--color-brand: #ff6b2c;
+	--color-brand-soft: #ffe8dc;
+	--color-brand-deep: #d44a0f;
+
+	--color-ink: #1f1d1a;
+	--color-ink-soft: #57534e;
+	--color-paper: #fafaf7;
+	--color-paper-soft: #f3f1ec;
+
+	--color-line: #e7e3da;
+	--color-line-strong: #d5cfc2;
+
+	--color-success: #22c55e;
+	--color-success-soft: #dcfce7;
+	--color-danger: #ef4444;
+	--color-danger-soft: #fee2e2;
+	--color-streak: #fb923c;
+	--color-xp: #3b82f6;
+	--color-xp-soft: #dbeafe;
+	--color-gem: #a855f7;
+
+	--color-unit-orange: #ff6b2c;
+	--color-unit-blue: #3b82f6;
+	--color-unit-green: #22c55e;
+	--color-unit-red: #ef4444;
+	--color-unit-purple: #a855f7;
+
+	--font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+		sans-serif;
+	--font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI",
+		Roboto, sans-serif;
+
+	--radius-lg: 1rem;
+	--radius-xl: 1.25rem;
+	--radius-2xl: 1.75rem;
+
+	--shadow-pop: 0 4px 0 0 var(--color-line-strong);
+	--shadow-pop-brand: 0 4px 0 0 var(--color-brand-deep);
+}
+
+/* ===========================================================
+   Base
+   =========================================================== */
+html,
+body {
+	height: 100%;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	background: var(--color-paper);
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-sans);
+	font-weight: 600;
+	color: var(--color-ink);
+	background: var(--color-paper);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	overscroll-behavior-y: contain;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#root {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
+	padding-top: env(safe-area-inset-top);
+	padding-bottom: env(safe-area-inset-bottom);
+}
+
+button {
+	font-family: inherit;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
+/* ===========================================================
+   Utilities for the "app feel"
+   =========================================================== */
+@utility no-tap-highlight {
+	-webkit-tap-highlight-color: transparent;
+	user-select: none;
+}
+
+@utility shadow-pop {
+	box-shadow: var(--shadow-pop);
+}
+
+@utility shadow-pop-brand {
+	box-shadow: var(--shadow-pop-brand);
+}
+
+@keyframes carri-bounce {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-6px);
+	}
+}
+
+@keyframes carri-shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	20% {
+		transform: translateX(-6px);
+	}
+	40% {
+		transform: translateX(6px);
+	}
+	60% {
+		transform: translateX(-4px);
+	}
+	80% {
+		transform: translateX(4px);
+	}
+}
+
+@utility animate-bounce-soft {
+	animation: carri-bounce 1.6s ease-in-out infinite;
+}
+
+@utility animate-shake {
+	animation: carri-shake 0.4s ease-in-out;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Maskable: keep critical art inside the central 80% safe zone -->
+  <rect width="512" height="512" fill="#ff6b2c" />
+  <path d="M256 160 L398 388 H114 Z" fill="#fff5ec" />
+  <rect x="148" y="332" width="216" height="44" rx="14" fill="#ff6b2c" />
+  <rect x="184" y="256" width="144" height="34" rx="11" fill="#ff6b2c" />
+  <circle cx="256" cy="156" r="22" fill="#d44a0f" />
+</svg>
